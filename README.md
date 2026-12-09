@@ -70,23 +70,23 @@ University campuses lose hundreds of laptops, ID cards, chargers, wallets, and k
 
 ```mermaid
 graph TD
-    subgraph Client ["React 19 + Vite 8 + Tailwind v4 SPA (`frontend/`)"]
-        SPA["Portal Views (`dashboard`, `matches`, `explore`, `report`, `campus`, `admin`)"]
-        Cam["Live Camera Capture (`LiveCameraCapture.tsx`: WebRTC + GPS Watermark)"]
+    subgraph Client ["React 19 + Vite 8 + Tailwind v4 SPA (frontend/)"]
+        SPA["Portal Views (dashboard, matches, explore, report, campus, admin)"]
+        Cam["Live Camera Capture (LiveCameraCapture.tsx: WebRTC + GPS Watermark)"]
         Cam --> SPA
     end
 
-    subgraph Backend ["Express 5.2 API (`backend/server.js`, Vercel Services)"]
-        Auth["JWT (7d) + `bcryptjs` RBAC (`student`, `verification_officer`, `admin`)"]
-        Match["Matching Service (`services/matching.js`, 6-Signal Ranking)"]
-        Verify["Blind Verification (`verification.js`) & Fraud Engine (`fraud.js`)"]
-        Assistant["Gemini 2.5 Flash Assistant + Regex `nlp.js` Fallback"]
-        BotSvc["Telegram Bot Service (Native `fetch` Webhook/Poll)"]
+    subgraph Backend ["Express 5.2 API (backend/server.js, Vercel Services)"]
+        Auth["JWT (7d) + bcryptjs RBAC (student, verification_officer, admin)"]
+        Match["Matching Service (services/matching.js, 6-Signal Ranking)"]
+        Verify["Blind Verification (verification.js) & Fraud Engine (fraud.js)"]
+        Assistant["Gemini 2.5 Flash Assistant + Regex nlp.js Fallback"]
+        BotSvc["Telegram Bot Service (Native fetch Webhook/Poll)"]
     end
 
-    subgraph Data ["Dual Persistence, Media & Email (`backend/database/schemaDefinition.js`)"]
-        DB[("SQLite (`better-sqlite3`) + Supabase PostgreSQL (`pg`) — 15 Tables")]
-        Media["Cloudinary CDN (`findora_items` / Local `uploads/` Fallback)"]
+    subgraph Data ["Dual Persistence, Media & Email (backend/database/schemaDefinition.js)"]
+        DB[("SQLite (better-sqlite3) + Supabase PostgreSQL (pg) — 15 Tables")]
+        Media["Cloudinary CDN (findora_items / Local uploads/ Fallback)"]
         Email["Brevo SMTP Relay (Match Alerts, Recovery Codes, 6-Digit Reset OTP)"]
     end
 
@@ -126,9 +126,9 @@ graph TD
 
 ```mermaid
 flowchart LR
-    Report["1. Report Lost/Found Item + Live Watermarked Photo"] --> Match["2. Compute 6-Signal Match Score (`rankCandidates`)"]
+    Report["1. Report Lost/Found Item + Live Watermarked Photo"] --> Match["2. Compute 6-Signal Match Score (rankCandidates)"]
     Match --> Quiz["3. Blind Verification Quiz + Fraud Risk Check"]
-    Quiz --> Custody["4. Officer Approval (`FND-XX###`) & Physical Closure"]
+    Quiz --> Custody["4. Officer Approval (FND-XX###) & Physical Closure"]
 ```
 
 ### ⚡ Quickstart & Local Setup:
