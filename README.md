@@ -55,8 +55,8 @@ University campuses lose hundreds of laptops, ID cards, chargers, wallets, and k
   where:
   - **$S_{\text{image}}$ (`0.30`)**: Category, color, brand, and model structured metadata similarity (`computeVisualSimilarity()`).
   - **$S_{\text{text}}$ (`0.25`)**: Raw term-frequency cosine similarity combined with token overlap bonus (`computeTextSimilarity()`).
-  - **$S_{\text{loc}}$ (`0.15`)**: 2D `(x, y)` campus map coordinate decay with floor penalty (`computeLocationScore()`):
-    $$S_{\text{loc}} = \frac{\text{floor\_factor}}{1 + (d / 250)^{1.6}}$$
+  - **$S_{\text{loc}}$ (`0.15`)**: 2D `(x, y)` campus map coordinate decay with additive floor penalty (`effectiveDistance = d + 15 * floorDelta`, `computeLocationScore()`):
+    $$S_{\text{loc}} = \frac{1}{1 + ((d + 15 \cdot \Delta_{\text{floor}}) / 250)^{1.6}}$$
   - **$S_{\text{time}}$ (`0.10`), $S_{\text{category}}$ (`0.10`), $S_{\text{attr}}$ (`0.10`)**, minus **`0.35` brand conflict penalty** (`$P_{\text{brand}}$`), saving matches above `0.70` (lost) and `0.80` (found).
 - **Blind Verification & Fraud Risk (`services/verification.js`, `services/fraud.js`)**: Keeps `item_private_attributes` hidden from public browse APIs, synthesizes dynamic blind verification questions, grades answers with keyword recall + Jaccard similarity + Levenshtein distance (`<= 1`), and scores claimant risk (`analyzeClaimantRisk()`).
 - **Authenticated Custody Handover (`services/recovery.js`)**: Upon `verification_officer` or `admin` approval (`POST /api/admin/claims/:id/approve`), generates recovery cases (`FR-YYYY-#####`) and 8-character pickup tokens (`FND-XX###`) closed via `/api/recovery/:caseId/handover` or Telegram `/close`.
