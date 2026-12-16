@@ -151,7 +151,7 @@ flowchart TD
 
 ## 🔒 License
 
-Governed by the [Proprietary and Strictly Restricted Software License](LICENSE.md) (*Copyright © 2024–2026 Tharunkumar K. All Rights Reserved.*).
+Governed by the [Proprietary and Strictly Restricted Software License](LICENSE.md) (*Copyright © Tharunkumar K. All Rights Reserved.*).
 
 <!-- =========================================================================
    SEO & RECRUITER METADATA
