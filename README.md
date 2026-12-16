@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <img src="frontend/public/findora_logo.jpg" alt="FINDORA AI Logo" width="105" style="border-radius: 16px;" />
 
@@ -26,8 +26,33 @@
   <img src="docs/assets/dashboard_incident_analyzer.png" alt="FINDORA AI Incident Analyzer & Dashboard" width="90%" style="border-radius: 10px;" />
 </div>
 
+---
+
+## Existing Solutions & Critical Gaps
+
+- **Unstructured Campus Channels:** Traditional lost-and-found workflows rely on scattered WhatsApp groups, physical notice boards, and manual spreadsheets, causing high-volume posts to bury time-sensitive reports.
+- **Zero Visual & Spatial Correlation:** Generic portals lack multi-signal matching across item attributes, brand conflicts, building/floor proximity, and temporal decay, forcing students to manually scan hundreds of listings.
+- **Public Detail Leakage & Fraudulent Claims:** Posting full item descriptions or serial numbers publicly enables bad actors to impersonate owners; existing systems lack blind-match verification quizzes or claimant risk scoring.
+- **No Audited Custody Trail:** Physical handovers rarely track chain-of-custody, pickup tokens, or officer sign-off, leaving disputes unresolved.
+
+---
+
+## Proposed Solution
+
+**FINDORA AI** is an autonomous campus lost-and-found correlation, blind verification, and recovery platform built for V.S.B. Engineering College (VSBEC):
+
+- **6-Signal Weighted Matching:** Automatically correlates opposite-status (`LOST`/`FOUND`) reports across visual metadata, text similarity, 2D campus spatial decay, temporal decay, category compatibility, and attribute scoring.
+- **Blind-Match Ownership Protocol & Fraud Shield:** Isolates confidential identifiers (`serial_number`, `unique_marks`, `damage_details`, `hidden_features`) in `item_private_attributes`, generates non-leaking verification quizzes, and scores claimant velocity and rejection history.
+- **Multi-Channel Recovery & Audited Handover:** Combines a React 19 web portal, GPS-watermarked WebRTC camera capture, a Gemini 2.5 Flash search assistant (with deterministic NLP fallback), Brevo SMTP alerts, and the `@findoravsb_bot` Telegram bot to issue `FND-XX###` pickup tokens and close `FR-YYYY-#####` recovery cases.
+
+---
+
+## Technical Approach & System Architecture
+
+FINDORA AI follows a decoupled client-server architecture deployed on Vercel Services, backed by dual SQLite (`better-sqlite3`) and Supabase PostgreSQL persistence across 15 relational tables, Cloudinary CDN for GPS-watermarked evidence, and Brevo SMTP / Telegram Bot APIs for real-time notifications.
+
 ```mermaid
-graph TD
+flowchart TD
     subgraph Client ["React 19 + TypeScript + Vite 8 SPA"]
         SPA["Portal Views (Dashboard, Matches, Explore, Report, Campus, Admin)"]
         Cam["LiveCameraCapture.tsx (WebRTC + HTML5 GPS Canvas Watermark)"]
@@ -58,6 +83,14 @@ graph TD
     Match --> Email
     Match --> BotSvc
 ```
+
+---
+
+## Impact
+
+- **Faster Campus Item Recovery:** Replaces manual chat-group scrolling with automated 6-signal `LOST`/`FOUND` correlation and instant Telegram/email alerts.
+- **Fraud-Resistant Ownership Verification:** Protects high-value electronics, IDs, and personal items by keeping private attributes hidden behind quiz-based verification and claimant risk analysis.
+- **End-to-End Accountability:** Provides campus verification officers and admins with an audited `FR-YYYY-#####` case ledger, `FND-XX###` pickup codes, and GPS-watermarked photo evidence.
 
 ---
 
