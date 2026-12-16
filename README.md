@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <img src="frontend/public/findora_logo.jpg" alt="FINDORA AI Logo" width="105" style="border-radius: 16px;" />
 
